@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health In House - Equipamiento Médico Profesional</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables y reset */
+        :root {
+            --primary-blue: #0066cc;
+            --secondary-blue: #004c99;
+            --light-blue: #e6f0ff;
+            --dark-blue: #003366;
+            --white: #ffffff;
+            --gray-light: #f8f9fa;
+            --gray: #6c757d;
+            --black: #212529;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: var(--gray-light);
+            color: var(--black);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Tipografía */
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+        }
+        
+        h2 {
+            font-size: 2rem;
+            color: var(--dark-blue);
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+            color: var(--secondary-blue);
+        }
+        
+        p {
+            margin-bottom: 1rem;
+        }
+        
+        /* Botones */
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background-color: var(--primary-blue);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary-blue);
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+        
+        /* Header */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo span {
+            color: var(--dark-blue);
+        }
+        
+        .logo i {
+            margin-right: 0.5rem;
+            font-size: 2rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--black);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-blue);
+            transition: var(--transition);
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary-blue);
+        }
+        
+        nav ul li a:hover:after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary-blue);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(to right, rgba(0, 102, 204, 0.9), rgba(0, 76, 153, 0.9)), url('https://images.unsplash.com/photo-1586773860418-d37222d8fce3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 5rem 0;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        /* Secciones */
+        .section {
+            padding: 4rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--primary-blue);
+            margin: 0.5rem auto;
+            border-radius: 2px;
+        }
+        
+        /* Productos */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .product-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .product-image {
+            height: 200px;
+            background-color: var(--light-blue);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--primary-blue);
+            font-weight: bold;
+            overflow: hidden;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+        
+        .product-info {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .product-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark-blue);
+        }
+        
+        .product-description {
+            color: var(--gray);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            flex-grow: 1;
+        }
+        
+        .product-specs {
+            background-color: var(--light-blue);
+            padding: 0.8rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+        
+        .product-price {
+            font-weight: bold;
+            color: var(--primary-blue);
+            font-size: 1.2rem;
+            margin-top: auto;
+        }
+        
+        /* Categorías */
+        .categories {
+            display: flex;
+            overflow-x: auto;
+            padding: 1rem 0;
+            margin-bottom: 2rem;
+            scrollbar-width: thin;
+        }
+        
+        .category-btn {
+            padding: 0.5rem 1.5rem;
+            background-color: var(--white);
+            border: 1px solid var(--light-blue);
+            border-radius: 30px;
+            margin-right: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+        
+        .category-btn:hover, .category-btn.active {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+        
+        /* Blog */
+        .blog-posts {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .blog-post {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .blog-image {
+            height: 160px;
+            background-color: var(--light-blue);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--primary-blue);
+        }
+        
+        .blog-content {
+            padding: 1.5rem;
+        }
+        
+        .blog-title {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark-blue);
+        }
+        
+        .blog-excerpt {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .blog-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+        
+        /* Contacto */
+        .contact-section {
+            background-color: var(--light-blue);
+            padding: 4rem 0;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .contact-info {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+        
+        .contact-details {
+            margin-top: 1.5rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-item i {
+            font-size: 1.2rem;
+            color: var(--primary-blue);
+            margin-right: 1rem;
+            width: 20px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-blue);
+            color: var(--white);
+            padding: 3rem 0 1rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-logo i {
+            margin-right: 0.5rem;
+        }
+        
+        .footer-links h3 {
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links ul li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links ul li a {
+            color: var(--light-blue);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links ul li a:hover {
+            color: var(--white);
+            padding-left: 5px;
+        }
+        
+        .social-links {
+            display: flex;
+            margin-top: 1rem;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            margin-right: 1rem;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary-blue);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: var(--light-blue);
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav {
+                margin-top: 1rem;
+                width: 100%;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav ul li {
+                margin: 0.5rem 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 1rem;
+                right: 1rem;
+            }
+            
+            .hero {
+                padding: 3rem 0;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section {
+                padding: 3rem 0;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .products-grid, .blog-posts {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Encabezado -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-house-medical"></i>
+                Health <span>In House</span>
+            </div>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#productos">Productos</a></li>
+                    <li><a href="#categorias">Categorías</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="container hero-content">
+            <h1>Equipamiento médico profesional para el cuidado de la salud</h1>
+            <p>En Health In House encontrarás los mejores productos médicos con la más alta calidad, confiabilidad y tecnología avanzada para profesionales y hogares.</p>
+            <a href="#productos" class="btn">Ver Productos</a>
+        </div>
+    </section>
+
+    <!-- Categorías de Productos -->
+    <section class="section" id="categorias">
+        <div class="container">
+            <h2 class="section-title">Nuestras Categorías</h2>
+            <div class="categories">
+                <div class="category-btn active">Kits de Diagnóstico</div>
+                <div class="category-btn">Instrumentos de Diagnóstico</div>
+                <div class="category-btn">Movilidad y Cuidado</div>
+                <div class="category-btn">Terapia y Bienestar</div>
+                <div class="category-btn">Insumos Médicos</div>
+                <div class="category-btn">Organización de Medicamentos</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kits de Diagnóstico -->
+    <section id="kits-diagnostico" class="section">
+        <div class="container">
+            <h2 class="section-title">Kits de Diagnóstico</h2>
+            <div class="products-grid">
+                <!-- Producto 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://http2.mlstatic.com/D_NQ_NP_2X_838129-MCO77088834254_062024-F.webp" alt="Kit Fonendo + Tensiómetro Rappaport Canguro COLORS">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Kit Fonendo + Tensiómetro Rappaport Canguro COLORS</h3>
+                        <p class="product-description">Este kit incluye un tensiómetro aneroide y un fonendoscopio Rappaport, ideal para medir la presión arterial y realizar auscultaciones generales. Viene en una presentación de estuche tipo canguro, fabricado en nailon.</p>
+                        <div class="product-specs">
+                            <p><strong>Especificaciones:</strong> La vejiga es de PVC y la pera es de látex con filtro. El peso neto de la unidad es de 0.66 kg y la dimensión de la caja primaria es 23 cm x 14 cm x 7 cm.</p>
+                        </div>
+                        <div class="product-price">Consultar precio</div>
+                        <a href="#contacto" class="btn">Solicitar información</a>
+                    </div>
+                </div>
+                
+                <!-- Producto 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://amanecermedico.com/wp-content/uploads/Kit-de-tensiometro-y-fonendoscopio-rappaport-GMD-colors-estuche-o-canguro-3.jpg" alt="Kit Fonendo + Tensiómetro Rappaport Estuche COLORS">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Kit Fonendo + Tensiómetro Rappaport Estuche COLORS</h3>
+                        <p class="product-description">Similar al anterior, este kit también contiene un tensiómetro aneroide y un fonendoscopio para la toma de presión arterial y auscultaciones. Se diferencia por su estuche, que es una práctica maleta de nailon.</p>
+                        <div class="product-specs">
+                            <p><strong>Especificaciones:</strong> La unidad pesa 0.63 kg, la vejiga es de PVC y la pera es de látex con filtro.</p>
+                        </div>
+                        <div class="product-price">Consultar precio</div>
+                        <a href="#contacto" class="btn">Solicitar información</a>
+                    </div>
+                </div>
+                
+                <!-- Producto 3 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://impormedical.com.co/images/virtuemart/product/new-GMD50-DC-T20.jpg" alt="Kit Fonendo + Tensiómetro Doble Campana Estuche COLORS">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Kit Fonendo + Tensiómetro Doble Campana Estuche COLORS</h3>
+                        <p class="product-description">Este kit incluye un fonendoscopio con doble campana y un tensiómetro aneroide. Su presentación es en un estuche tipo maleta de nailon. Es ideal para estudiantes y profesionales de la salud.</p>
+                        <div class="product-specs">
+                            <p><strong>Especificaciones:</strong> La manguera del fonendoscopio es de PVC para una mejor acústica. El peso neto de la unidad es de 0.5 kg.</p>
+                        </div>
+                        <div class="product-price">Consultar precio</div>
+                        <a href="#contacto" class="btn">Solicitar información</a>
+                    </div>
+                </div>
+                
+                <!-- Producto 4 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://impormedical.com.co/images/virtuemart/product/GMD50-RP-ST15FE1ST12-1.jpg" alt="Kits Fusión COLORS Rappaport con Estuche">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Kits Fusión COLORS Rappaport con Estuche</h3>
+                        <p class="product-description">Este kit combina un tensiómetro aneroide y un fonendoscopio tipo Rappaport en un práctico y atractivo estuche. Una característica distintiva es su válvula de metal que evita el paso de polvo. Ofrece hasta 3 años de garantía.</p>
+                        <div class="product-specs">
+                            <p><strong>Especificaciones:</strong> La vejiga es de látex y la pera es de látex con válvula de metal. El peso neto de la unidad es de 0.5 kg.</p>
+                        </div>
+                        <div class="product-price">Consultar precio</div>
+                        <a href="#contacto" class="btn">Solicitar información</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Otros Instrumentos de Diagnóstico -->
+    <section id="otros-instrumentos" class="section">
+        <div class="container">
+            <h2 class="section-title">Otros Instrumentos de Diagnóstico</h2>
+            <div class="products-grid">
+                <!-- Producto 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://bioguard.com.co/wp-content/uploads/2025/02/TENSIOMETRO-ARTERY-300-1-.jpg" alt="Tensiómetro Aneroide ARTERIA 300">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Tensiómetro Aneroide ARTERIA 300</h3>
+                        <p class="product-description">Es un tensiómetro de alta calidad con un estuche para fácil transporte y almacenamiento. Cuenta con un manómetro de alta precisión y un brazalete universal sin látex.</p>
+                        <div class="product-specs">
+                            <p><strong>Especificaciones:</strong> El brazalete se adapta a circunferencias de 22 cm a 42 cm. La vejiga, la pera y el conector de aire son de PVC, y el estuche es de nailon.</p>
+                        </div>
+                        <div class="product-price">Consultar precio</div>
+                        <a href="#contacto" class="btn">Solicitar información</a>
+                    </div>
+                </div>
+                
+                <!-- Producto 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://gmd.com.co/images/virtuemart/product/GMDPX-500E-16.jpg" alt="Pulsioxímetro GMD PULSAX 500E">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Pulsioxímetro GMD PULSAX 500E</h3>
+                        <p class="product-description">Es un equipo portátil que mide los niveles de saturación de oxígeno en la sangre y la frecuencia cardíaca a través del dedo del paciente.</p>
+                        <div class="product-price">Consultar precio</div>
+                        <a href="#contacto" class="btn">Solicitar información</a>
+                    </div>
+                </div>
+                
+                <!-- Más productos de esta categoría... -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Productos de Movilidad y Cuidado en Casa -->
+    <section id="movilidad-cuidado" class="section">
+        <div class="container">
+            <h2 class="section-title">Productos de Movilidad y Cuidado en Casa</h2>
+            <div class="products-grid">
+                <!-- Producto 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://amedicalmarket.com/wp-content/uploads/2023/06/2-SILLA-PEDIATRICA-S22.jpg" alt="Silla de Ruedas Pediátrica S2">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Silla de Ruedas Pediátrica S2</h3>
+                        <p class="product-description">Diseñada para niños. Cuenta con un sistema de desmonte rápido de llantas y partes abatibles para facilitar su transporte y almacenamiento.</p>
+                        <div class="product-price">Consultar precio</div>
+                        <a href="#contacto" class="btn">Solicitar información</a>
+                    </div>
+                </div>
+                
+                <!-- Producto 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://impormedical.com.co/images/virtuemart/product/KBE911F-(medioperfil)OP2.jpg" alt="Silla de Ruedas Estándar S23-A">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Silla de Ruedas Estándar S23-A</h3>
+                        <p class="product-description">Para quienes necesitan ayuda para movilizarse de forma segura y autónoma. Fabricada en acero martillado con respaldo abatible.</p>
+                        <div class="product-price">Consultar precio</div>
+                        <a href="#contacto" class="btn">Solicitar información</a>
+                    </div>
+                </div>
+                
+                <!-- Más productos de esta categoría... -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de contacto -->
+    <section id="contacto" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Contacto</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Información de Contacto</h3>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>331 334 8948</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>alejandrorico_v@yahoo.es</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Health In House - Equipamiento médico</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Preview -->
+    <section id="blog" class="section">
+        <div class="container">
+            <h2 class="section-title">Blog de Salud</h2>
+            <div class="blog-posts">
+                <!-- Post 1 -->
+                <div class="blog-post">
+                    <div class="blog-image">
+                        <img src="data:image/jpeg;base64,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" alt="Efectividad de productos médicos">
+                    </div>
+                    <div class="blog-content">
+                        <h3 class="blog-title">Efectividad y calidad de nuestros productos</h3>
+                        <p class="blog-excerpt">Conoce por qué nuestros productos médicos son la mejor opción para el cuidado de la salud...</p>
+                        <div class="blog-meta">
+                            <span><i class="far fa-calendar"></i> 10 de junio del 2021</span>
+                            <span><i class="far fa-clock"></i> 5 min lectura</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Post 2 -->
+                <div class="blog-post">
+                    <div class="blog-image">
+                        <img src="data:image/png;base64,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" alt="Noticias de la industria">
+                    </div>
+                    <div class="blog-content">
+                        <h3 class="blog-title">conoce nuestros aliados</h3>
+                        <p class="blog-excerpt">Mantente informado sobre los avances y novedades en el sector de la salud...</p>
+                        <div class="blog-meta">
+                            <span><i class="far fa-calendar"></i> 5 Junio, 2023</span>
+                            <span><i class="far fa-clock"></i> 4 min lectura</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Post 3 -->
+                <div class="blog-post">
+                    <div class="blog-image">
+                        <img src="data:image/jpeg;base64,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" alt="Consejos de salud">
+                    </div>
+                    <div class="blog-content">
+                        <h3 class="blog-title">nuestra vison</h3>
+                        <p class="blog-excerpt">para conocer nuestra vision da click aqui:</p>
+                        <div class="blog-meta">
+                            <span><i class="far fa-calendar"></i> 1 Junio, 2023</span>
+                            <span><i class="far fa-clock"></i> 6 min lectura</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <i class="fas fa-house-medical"></i> Health In House
+                    </div>
+                    <p>Proveedores de equipamiento médico de calidad para profesionales y hogares. Su salud es nuestra prioridad.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#productos">Productos</a></li>
+                        <li><a href="#categorias">Categorías</a></li>
+                        <li><a href="#blog">Blog</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>Categorías</h3>
+                    <ul>
+                        <li><a href="#">Kits de Diagnóstico</a></li>
+                        <li><a href="#">Instrumentos de Diagnóstico</a></li>
+                        <li><a href="#">Movilidad y Cuidado</a></li>
+                        <li><a href="#">Terapia y Bienestar</a></li>
+                        <li><a href="#">Insumos Médicos</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> 331 334 8948</li>
+                        <li><i class="fas fa-envelope"></i> alejandrorico_v@yahoo.es</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Health In House. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript para el menú móvil
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('nav ul').classList.toggle('show');
+        });
+        
+        // JavaScript para las categorías
+        const categoryButtons = document.querySelectorAll('.category-btn');
+        
+        categoryButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                categoryButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Aquí iría la lógica para filtrar productos por categoría
+            });
+        });
+    </script>
+</body>
+</html>
